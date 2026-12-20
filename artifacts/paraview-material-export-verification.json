@@ -1,0 +1,59 @@
+{
+  "paraview_version": "(6, 1)",
+  "source": "slim-staged-materials.stl",
+  "material_scalar_array": "STLSolidLabeling",
+  "default_color_array_before_configuration": [
+    "CELLS",
+    "STLSolidLabeling"
+  ],
+  "default_display_colors_on_direct_stl_import": [
+    [
+      0.054901960784313725,
+      0.054901960784313725,
+      0.47058823529411764
+    ],
+    [
+      0.5882352941176471,
+      0.0784313725490196,
+      0.11764705882352941
+    ]
+  ],
+  "material_ids": [
+    0.0,
+    1.0
+  ],
+  "triangle_counts": [
+    3586,
+    8400
+  ],
+  "total_triangles": 11986,
+  "display_color_array": [
+    "CELLS",
+    "STLSolidLabeling"
+  ],
+  "categorical_colors_rgb": [
+    0.5607843137254902,
+    0.6,
+    0.6588235294117647,
+    0.03137254901960784,
+    0.4,
+    0.7490196078431373
+  ],
+  "legend_annotations": [
+    "0.0",
+    "Aluminum carriers",
+    "1.0",
+    "Flexible polymer"
+  ],
+  "data_bounds_mm": [
+    -9.5,
+    144.5,
+    -28.5,
+    28.5,
+    0.0,
+    5.0
+  ],
+  "state": "slim-staged-materials.pvsm",
+  "screenshot": "slim-paraview-materials.png",
+  "limitation": "RGB display colors reside in PVSM; the STL contains two named solids. Direct STL import can be colored using STLSolidLabeling."
+}

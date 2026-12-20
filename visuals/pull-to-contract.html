@@ -1,0 +1,122 @@
+<div id="pull-contract-v1">
+  <div class="viz-controls">
+    <button class="btn btn-primary" type="button" data-pull>Pull past release</button>
+    <span data-state aria-live="polite">Just before snap · ≈2 N per end</span>
+  </div>
+  <svg class="mechanism-canvas" role="img" aria-labelledby="pull-contract-title pull-contract-description"></svg>
+  <div class="text-small text-muted">Connectivity schematic · bypass routing offset for clarity</div>
+</div>
+<style>
+  #pull-contract-v1 .mechanism-canvas { display: block; width: 100%; }
+  #pull-contract-v1 .mechanism-canvas text { fill: var(--foreground); font-size: 12px; font-family: inherit; }
+  #pull-contract-v1 .mechanism-canvas .neutral { stroke: var(--foreground); }
+  #pull-contract-v1 .mechanism-canvas .spring { stroke: var(--viz-series-1); }
+  #pull-contract-v1 .mechanism-canvas .bypass { stroke: var(--muted-foreground); }
+  #pull-contract-v1 .mechanism-canvas .latch { stroke: var(--viz-series-2); }
+  #pull-contract-v1 .mechanism-canvas .ghost { stroke: var(--border); }
+</style>
+<script>
+(() => {
+  const root = document.getElementById('pull-contract-v1');
+  const svg = root.querySelector('.mechanism-canvas');
+  const button = root.querySelector('[data-pull]');
+  const state = root.querySelector('[data-state]');
+  let fraction = 0;
+  let released = false;
+  const beforeLength = 60.02, afterLength = 58.05;
+  const line = (x1, y1, x2, y2, cls = 'neutral', extra = '') =>
+    `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="${cls}" stroke-width="1.5" ${extra}/>`;
+  const label = (x, y, text) => `<text x="${x}" y="${y}" text-anchor="middle">${text}</text>`;
+
+  function spring(x1, x2) {
+    const points = [[x1, 126], [x1 + 5, 126]];
+    for (let i = 1; i < 16; i++) {
+      points.push([x1 + 5 + (x2 - x1 - 10) * i / 16, 126 + (i % 2 ? -7 : 7)]);
+    }
+    points.push([x2 - 5, 126], [x2, 126]);
+    return `<polyline points="${points.map(p => p.join(',')).join(' ')}" class="spring" fill="none" stroke-width="2" stroke-linejoin="round"/>`;
+  }
+
+  function bypass(x1, x2, y, upper) {
+    const mid = (x1 + x2) / 2;
+    const slack = 6 * (1 - fraction) * (upper ? -1 : 1);
+    return `<path d="M ${x1} 126 L ${x1} ${y} L ${mid - 9} ${y} L ${mid} ${y + slack} L ${mid + 9} ${y} L ${x2} ${y} L ${x2} 126" class="bypass" fill="none" stroke-width="1.5" stroke-linejoin="round"/>`;
+  }
+
+  function draw() {
+    const width = Math.max(280, root.getBoundingClientRect().width);
+    svg.setAttribute('viewBox', `0 0 ${width} 325`);
+    svg.setAttribute('height', '325');
+    const margin = width < 500 ? 48 : 66;
+    const scale = (width - 2 * margin) / beforeLength;
+    const length = beforeLength + (afterLength - beforeLength) * fraction;
+    const short = 28 - 4 * fraction;
+    const x = p => width / 2 + (p - length / 2) * scale;
+    const A = x(0), B = x(short), C = x(length - short), D = x(length);
+    const springForce = 2 - fraction;
+    const bypassLabel = released ? 'taut' : 'slack';
+    let content = `
+      <title id="pull-contract-title">The pulled ends move closer when the central latch releases</title>
+      <desc id="pull-contract-description">Flexure springs connect A to B and C to D. Bypasses connect A to C and B to D. A central pull-release latch connects B to C. Outward forces pull A left and D right. The calculated spacing changes from 60.02 to 58.05 millimetres. Intermediate motion is illustrative.</desc>
+      <defs><marker id="pull-contract-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 8 4 L 0 8 Z" fill="var(--foreground)"/></marker></defs>
+      ${bypass(A, C, 55, true)}
+      ${bypass(B, D, 227, false)}
+      ${label((A + C) / 2, 28, `Bypass A–C · ${bypassLabel}`)}
+      ${label((B + D) / 2, 252, `Bypass B–D · ${bypassLabel}`)}
+      ${spring(A, B)}
+      ${spring(C, D)}
+      ${label((A + B) / 2, 171, 'Flexure 1')}
+      ${label((C + D) / 2, 171, 'Flexure 2')}
+      ${label((A + B) / 2, 191, `${springForce.toFixed(2)} N`)}
+      ${label((C + D) / 2, 191, `${springForce.toFixed(2)} N`)}
+      ${line((B + C) / 2, 94, (B + C) / 2, 119, 'latch')}
+      ${label((B + C) / 2, 85, released ? 'Latch released' : 'Release latch')}
+      ${line(A - 10, 126, A - 38, 126, 'neutral', 'marker-end="url(#pull-contract-arrow)"')}
+      ${line(D + 10, 126, D + 38, 126, 'neutral', 'marker-end="url(#pull-contract-arrow)"')}
+      ${line(A, 284, D, 284, 'neutral', 'marker-start="url(#pull-contract-arrow)" marker-end="url(#pull-contract-arrow)"')}
+      ${line(A, 262, A, 290, 'ghost')}
+      ${line(D, 262, D, 290, 'ghost')}
+      ${label(width / 2, 309, `Loaded end spacing: ${length.toFixed(2)} mm`)}
+    `;
+    if (fraction < 0.12) {
+      content += line(B + 3, 126, C - 3, 126, 'latch');
+    } else {
+      content += line(B + 3, 126, B + 9, 126, 'latch');
+      content += line(C - 9, 126, C - 3, 126, 'latch');
+    }
+    if (fraction > 0) {
+      const oldA = width / 2 - beforeLength * scale / 2;
+      const oldD = width / 2 + beforeLength * scale / 2;
+      content += line(oldA, 265, oldA, 290, 'ghost', 'stroke-dasharray="3 3"');
+      content += line(oldD, 265, oldD, 290, 'ghost', 'stroke-dasharray="3 3"');
+    }
+    for (const [name, value] of [['A', A], ['B', B], ['C', C], ['D', D]]) {
+      content += `<circle cx="${value}" cy="126" r="4" fill="var(--foreground)"/>` + label(value, 149, name);
+    }
+    svg.innerHTML = content;
+  }
+
+  button.addEventListener('click', () => {
+    if (released) return;
+    released = true;
+    button.disabled = true;
+    button.textContent = 'Latch released';
+    state.textContent = 'After snap · 1.97 mm shorter · ≈2 N per end';
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      fraction = 1;
+      draw();
+      return;
+    }
+    const start = performance.now();
+    function animate(now) {
+      const t = Math.min(1, (now - start) / 850);
+      fraction = t * t * (3 - 2 * t);
+      draw();
+      if (t < 1) requestAnimationFrame(animate);
+    }
+    requestAnimationFrame(animate);
+  });
+  new ResizeObserver(draw).observe(root);
+  draw();
+})();
+</script>

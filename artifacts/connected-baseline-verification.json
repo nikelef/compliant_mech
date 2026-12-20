@@ -1,0 +1,89 @@
+{
+  "design": {
+    "outer_span_mm": 70.0,
+    "outer_k_n_per_mm": 0.2,
+    "ribbon_length_mm": 79.0,
+    "ribbon_rigid_extension_mm": 50.0,
+    "ribbon_bending_k_n_per_mm": 0.002,
+    "ribbon_axial_k_n_per_mm": 3.62,
+    "arch_initial_offset_mm": 5.0,
+    "arch_half_height_mm": 20.0,
+    "arch_strut_k_n_per_mm": 16.16861984498489,
+    "each_hinge_k_nmm_per_rad": 3.2
+  },
+  "before": {
+    "force_at_each_grip_n": 1.9999999999999887,
+    "end_spacing_mm": 156.9539038916347,
+    "arch_offset_mm": 2.8046031004534,
+    "nodes_mm": [
+      0.0,
+      79.87925349604404,
+      77.07465039559064,
+      156.9539038916347
+    ],
+    "each_outer_spring_force_n": 1.9758506992088074,
+    "each_ribbon_force_n": 0.024149300791181272,
+    "arch_port_force_n": 1.9517013984176261,
+    "potential_mj": -291.17485896880595,
+    "max_force_residual_n": 4.250072516143177e-15,
+    "minimum_hessian_eigenvalue_n_per_mm": 5.903914931210282e-15
+  },
+  "after": {
+    "force_at_each_grip_n": 1.9999999999999887,
+    "end_spacing_mm": 153.85057002516584,
+    "arch_offset_mm": -4.73532821755,
+    "nodes_mm": [
+      0.0,
+      74.55762090380792,
+      79.29294912135792,
+      153.85057002516584
+    ],
+    "each_outer_spring_force_n": 0.9115241807615825,
+    "each_ribbon_force_n": 1.0884758192384063,
+    "arch_port_force_n": -0.17695163847682377,
+    "potential_mj": -301.3053308628882,
+    "max_force_residual_n": 7.726930206786164e-11,
+    "minimum_hessian_eigenvalue_n_per_mm": 0.6302317854165445
+  },
+  "contraction_mm": 3.1033338664688586,
+  "potential_drop_mj": 10.130471894082234,
+  "reverse_snap_force_at_each_grip_n": -1.6458716701894762,
+  "zero_load_initial": {
+    "force_at_each_grip_n": 0.0,
+    "end_spacing_mm": 135.0,
+    "arch_offset_mm": 5.0,
+    "nodes_mm": [
+      0.0,
+      70.0,
+      65.0,
+      135.0
+    ],
+    "each_outer_spring_force_n": 0.0,
+    "each_ribbon_force_n": 0.0,
+    "arch_port_force_n": -0.0,
+    "potential_mj": 0.0,
+    "max_force_residual_n": 0.0,
+    "minimum_hessian_eigenvalue_n_per_mm": 0.05669713187836473
+  },
+  "zero_load_inverted": {
+    "force_at_each_grip_n": 0.0,
+    "end_spacing_mm": 144.62273503721568,
+    "arch_offset_mm": -4.81713372488,
+    "nodes_mm": [
+      0.0,
+      69.90280065616784,
+      74.71993438104784,
+      144.62273503721568
+    ],
+    "each_outer_spring_force_n": -0.01943986876643211,
+    "each_ribbon_force_n": 0.01943986876643211,
+    "arch_port_force_n": -0.03887973753286422,
+    "potential_mj": 1.7043253281871429,
+    "max_force_residual_n": 4.363343020230559e-12,
+    "minimum_hessian_eigenvalue_n_per_mm": 0.05642072072025788
+  },
+  "minimum_contraction_in_27_variations_mm": 0.39383138082351365,
+  "rigid_reach_invariance": "Same snap force, contraction, arch offsets and stability as the compact model; port spacing increases by 100 mm.",
+  "verification": "Analytic force balance, fold stability, energy, finite differences, direct minimization, 27 active-flexure variations, and rigid-reach invariance passed.",
+  "scope": "Reduced geometric spring/flexure model. Supplied CAD geometry and material are not validated by FEA or experiment."
+}

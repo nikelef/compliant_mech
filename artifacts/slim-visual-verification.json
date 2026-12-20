@@ -1,0 +1,53 @@
+{
+  "method": "Node mocked-DOM interaction and geometry checks; no live browser available",
+  "cases": [
+    {
+      "width": 320,
+      "reduced_motion": false,
+      "checked_states": 115,
+      "snap_events": 6
+    },
+    {
+      "width": 320,
+      "reduced_motion": true,
+      "checked_states": 115,
+      "snap_events": 6
+    },
+    {
+      "width": 360,
+      "reduced_motion": false,
+      "checked_states": 115,
+      "snap_events": 6
+    },
+    {
+      "width": 360,
+      "reduced_motion": true,
+      "checked_states": 115,
+      "snap_events": 6
+    },
+    {
+      "width": 480,
+      "reduced_motion": false,
+      "checked_states": 115,
+      "snap_events": 6
+    },
+    {
+      "width": 480,
+      "reduced_motion": true,
+      "checked_states": 115,
+      "snap_events": 6
+    },
+    {
+      "width": 736,
+      "reduced_motion": false,
+      "checked_states": 115,
+      "snap_events": 6
+    },
+    {
+      "width": 736,
+      "reduced_motion": true,
+      "checked_states": 115,
+      "snap_events": 6
+    }
+  ]
+}

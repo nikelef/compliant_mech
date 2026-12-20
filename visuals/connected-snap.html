@@ -1,0 +1,179 @@
+<div id="series-snap-v2">
+  <div class="viz-controls">
+    <button type="button" class="btn btn-primary" data-role="snap">Pull &amp; snap</button>
+    <span class="text-small" data-role="state" aria-live="polite">Unloaded · snap threshold ≈1.04 N per end</span>
+  </div>
+  <svg class="snap-diagram" data-role="diagram" role="img" aria-labelledby="series-snap-title series-snap-desc">
+    <title id="series-snap-title">Six connected cells add their contraction</title>
+    <desc id="series-snap-desc">The unloaded body is 154 by 57 by 24 millimetres. Pulling first extends the grip spacing from 135 to 233.35 millimetres. At about 1.04 newtons per end, the arches invert and spacing contracts to 209.24 millimetres. All links stay connected. This is a reduced model with schematic timing; real cells may snap sequentially.</desc>
+    <defs>
+      <marker id="series-snap-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M0 0 L8 4 L0 8 Z" fill="var(--foreground)"></path>
+      </marker>
+    </defs>
+    <path data-role="frame" class="structure"></path>
+    <path data-role="arms" class="structure"></path>
+    <path data-role="ribbons" class="structure"></path>
+    <path data-role="springs" class="leaves"></path>
+    <path data-role="arch" class="arch"></path>
+    <g data-role="ports" class="ports"></g>
+    <g data-role="cell-labels" class="cell-labels"></g>
+    <path data-role="left-force" class="force" marker-end="url(#series-snap-arrow)"></path>
+    <path data-role="right-force" class="force" marker-end="url(#series-snap-arrow)"></path>
+    <path data-role="ghosts" class="ghost"></path>
+    <path data-role="spacing" class="force" marker-start="url(#series-snap-arrow)" marker-end="url(#series-snap-arrow)"></path>
+    <text data-role="label-a" text-anchor="end">A</text>
+    <text data-role="label-d">D</text>
+    <text data-role="label-spacing" text-anchor="middle">End spacing 135.00 mm</text>
+  </svg>
+  <div class="viz-row text-small">
+    <span><span class="legend-line leaves-key"></span> Folded springs</span>
+    <span><span class="legend-line arch-key"></span> Snap arches</span>
+    <span><span class="legend-line frame-key"></span> Frames and ribbons</span>
+  </div>
+  <div class="text-small text-muted">154 × 57 × 24 mm unloaded · all connections permanent</div>
+  <div class="text-small text-muted">Model prediction · staged snaps possible</div>
+</div>
+<style>
+  #series-snap-v2 .snap-diagram { display:block; width:100%; height:auto; }
+  #series-snap-v2 .snap-diagram > path { fill:none; stroke-linecap:round; stroke-linejoin:round; }
+  #series-snap-v2 .snap-diagram text { fill:var(--foreground); font-size:12px; font-weight:400; }
+  #series-snap-v2 .structure { stroke:var(--muted-foreground); stroke-width:1.4; }
+  #series-snap-v2 .leaves { stroke:var(--blue); stroke-width:1.8; }
+  #series-snap-v2 .arch { stroke:var(--orange); stroke-width:2.2; }
+  #series-snap-v2 .force { stroke:var(--foreground); stroke-width:1.4; }
+  #series-snap-v2 .ghost { stroke:var(--border); stroke-width:1.3; stroke-dasharray:4 4; }
+  #series-snap-v2 .ports { fill:var(--foreground); }
+  #series-snap-v2 .legend-line { display:inline-block; width:18px; vertical-align:middle; border-top:2px solid; }
+  #series-snap-v2 .leaves-key { border-color:var(--blue); }
+  #series-snap-v2 .arch-key { border-color:var(--orange); }
+  #series-snap-v2 .frame-key { border-color:var(--muted-foreground); }
+</style>
+<script>
+(() => {
+  const root = document.getElementById('series-snap-v2');
+  const roles = Object.fromEntries(Array.from(root.querySelectorAll('[data-role]'), e => [e.dataset.role,e]));
+  const count = 6;
+  const unloaded = [0,13.75,8.75,22.5];
+  const before = [0,20.854115036727315,18.037990768003624,38.89210580473094];
+  const after = [0,15.377336939636818,19.496782171396816,34.874119111033636];
+  const contour = 15.33660124278872;
+  const fullBefore = count*before[3];
+  const contraction = count*(before[3]-after[3]);
+  let nodes = unloaded.slice();
+  let stage = 'unloaded';
+  let animation = 0;
+  const lerp = (a,b,t) => a+(b-a)*t;
+  const smooth = t => t*t*(3-2*t);
+  const line = (x1,y1,x2,y2) => `M${x1},${y1} L${x2},${y2} `;
+  const label = (name,x,y) => { roles[name].setAttribute('x',x); roles[name].setAttribute('y',y); };
+  function folded(x1,x2,y,scale,left) {
+    const xs = [x1+left*scale,x2-4*scale];
+    let path = '';
+    for(const sign of [-1,1]) {
+      const extreme = y+sign*12.5*scale;
+      path += `M${x1},${y} L${xs[0]},${y} L${xs[0]},${extreme} L${xs[1]},${extreme} L${xs[1]},${y} L${x2},${y} `;
+    }
+    return path;
+  }
+  function ribbon(x1,x2,y,sign,scale) {
+    const start = x1+2*scale;
+    const finish = x2-2*scale;
+    const chord = (finish-start)/scale;
+    let path = `M${x1},${y} L${start},${y} `;
+    if(chord>=contour) return path+`L${finish},${y} L${x2},${y} `;
+    if(contour>=Math.PI*chord/2) {
+      const radius=chord/2;
+      const flank=(contour-Math.PI*radius)/2;
+      path += `L${start},${y+sign*flank*scale} `;
+      for(let i=1;i<=40;i++) {
+        const theta=Math.PI*(1-i/40);
+        path += `L${start+(radius+radius*Math.cos(theta))*scale},${y+sign*(flank+radius*Math.sin(theta))*scale} `;
+      }
+      return path+`L${finish},${y} L${x2},${y} `;
+    }
+    let low=0,high=chord/2;
+    for(let j=0;j<36;j++) {
+      const bow=(low+high)/2;
+      const radius=(chord*chord+4*bow*bow)/(8*bow);
+      if(4*radius*Math.atan(2*bow/chord)>contour) high=bow; else low=bow;
+    }
+    const bow=(low+high)/2;
+    const radius=(chord*chord+4*bow*bow)/(8*bow);
+    const angle=4*Math.atan(2*bow/chord);
+    for(let i=1;i<=40;i++) {
+      const theta=Math.PI/2+angle/2-angle*i/40;
+      path += `L${start+(chord/2+radius*Math.cos(theta))*scale},${y+sign*(bow-radius+radius*Math.sin(theta))*scale} `;
+    }
+    return path+`L${x2},${y} `;
+  }
+  function draw() {
+    const width=Math.max(280,root.getBoundingClientRect().width);
+    const scale=(width-112)/fullBefore;
+    const length=count*nodes[3];
+    const middle=32+28.5*scale;
+    const top=middle-15*scale,bottom=middle+15*scale;
+    const upper=middle-20*scale,lower=middle+20*scale;
+    const frameTop=middle-24*scale,frameBottom=middle+24*scale;
+    const dimension=middle+28.5*scale+30;
+    const height=dimension+34;
+    const map = x => width/2+(x-length/2)*scale;
+    let frames='',arms='',ribbons='',springs='',arches='',ports='',numbers='';
+    for(let i=0;i<count;i++) {
+      const [A,B,C,D]=nodes.map(v=>map(v+i*nodes[3]));
+      const back=C-11.2*scale;
+      const cp=C+2*scale;
+      frames += `M${C},${frameTop} L${back},${frameTop} L${back},${frameBottom} L${C},${frameBottom} `;
+      arms += line(A,top,A,bottom)+line(B,middle,B,top)+line(D,top,D,bottom);
+      arms += `M${C},${frameBottom} L${cp},${frameBottom} L${cp},${bottom} L${C},${bottom} `;
+      ribbons += ribbon(A,C,bottom,1,scale)+ribbon(B,D,top,-1,scale);
+      springs += folded(A,B,top,scale,4)+folded(C,D,bottom,scale,6);
+      arches += `M${C},${upper} L${B},${middle} L${C},${lower} `;
+      ports += [[B,middle],[C,upper],[C,lower]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.9"></circle>`).join('');
+      numbers += `<text x="${(A+D)/2}" y="20" text-anchor="middle">${i+1}</text>`;
+    }
+    const A=map(0),D=map(length);
+    ports += [[A,middle],[D,middle]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3.2"></circle>`).join('');
+    roles.diagram.setAttribute('viewBox',`0 0 ${width} ${height}`);
+    roles.diagram.setAttribute('height',height);
+    for(const [name,path] of [['frame',frames],['arms',arms],['ribbons',ribbons],['springs',springs],['arch',arches]]) roles[name].setAttribute('d',path);
+    roles.ports.innerHTML=ports;
+    roles['cell-labels'].innerHTML=numbers;
+    roles['left-force'].setAttribute('d',line(A-8,middle,A-43,middle));
+    roles['right-force'].setAttribute('d',line(D+8,middle,D+43,middle));
+    for(const name of ['left-force','right-force']) roles[name].setAttribute('visibility',stage==='unloaded'?'hidden':'visible');
+    roles.ghosts.setAttribute('d',line(56,dimension-12,56,dimension+5)+line(width-56,dimension-12,width-56,dimension+5));
+    roles.ghosts.setAttribute('visibility',stage==='snap'||stage==='after'?'visible':'hidden');
+    roles.spacing.setAttribute('d',line(A,dimension,D,dimension));
+    label('label-a',A-6,middle-10);label('label-d',D+6,middle-10);
+    label('label-spacing',width/2,dimension+22);
+    roles['label-spacing'].textContent=`End spacing ${length.toFixed(2)} mm`;
+  }
+  function setStage(next) {
+    if(next===stage)return;
+    stage=next;
+    roles.state.textContent=next==='loading'?'Loading · springs stretching':next==='snap'?'Snap · arches inverting':`After snap · ${contraction.toFixed(2)} mm contraction`;
+  }
+  function finish() {
+    nodes=after.slice();setStage('after');draw();
+    roles.snap.textContent='Replay';roles.snap.disabled=false;
+  }
+  roles.snap.addEventListener('click',()=>{
+    cancelAnimationFrame(animation);nodes=unloaded.slice();setStage('loading');draw();roles.snap.disabled=true;
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){finish();return;}
+    let start;
+    const tick=now=>{
+      if(start===undefined)start=now;
+      const elapsed=now-start;
+      if(elapsed<900)nodes=unloaded.map((v,i)=>lerp(v,before[i],smooth(elapsed/900)));
+      else if(elapsed<1250)nodes=before.slice();
+      else {setStage('snap');nodes=before.map((v,i)=>lerp(v,after[i],smooth(Math.min(1,(elapsed-1250)/650))));}
+      draw();
+      if(elapsed<1900)animation=requestAnimationFrame(tick);else finish();
+    };
+    animation=requestAnimationFrame(tick);
+  });
+  new ResizeObserver(draw).observe(root);
+  draw();
+})();
+</script>

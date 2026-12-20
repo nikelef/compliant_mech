@@ -1,0 +1,47 @@
+{
+  "design": {
+    "spring_rest_mm": 20.0,
+    "spring_k_n_per_mm": 0.25,
+    "latch_span_mm": 4.0,
+    "bypass_length_mm": 34.0,
+    "release_force_n": 2.0,
+    "bypass_k_n_per_mm": 20.0,
+    "engaged_latch_k_n_per_mm": 100.0
+  },
+  "before": {
+    "force_at_each_end_n": 2.0,
+    "latched": true,
+    "end_spacing_mm": 60.019999999999996,
+    "node_positions_mm": [
+      0.0,
+      28.0,
+      32.019999999999996,
+      60.019999999999996
+    ],
+    "each_spring_force_n": 2.0,
+    "each_bypass_force_n": 0.0,
+    "central_latch_force_n": 2.0,
+    "internal_gap_mm": 4.02
+  },
+  "after": {
+    "force_at_each_end_n": 2.0,
+    "latched": false,
+    "end_spacing_mm": 58.05,
+    "node_positions_mm": [
+      0.0,
+      24.0,
+      34.05,
+      58.05
+    ],
+    "each_spring_force_n": 1.0,
+    "each_bypass_force_n": 1.0,
+    "central_latch_force_n": 0.0,
+    "internal_gap_mm": 10.049999999999997
+  },
+  "contraction_mm": 1.9699999999999989,
+  "potential_energy_drop_mj": 8.030000000000015,
+  "work_done_against_applied_pull_mj": 3.9399999999999977,
+  "minimum_contraction_with_5pct_variations_mm": 0.828642857142853,
+  "contraction_with_0p1n_residual_latch_force_mm": 1.7724999999999937,
+  "verification": "Force balance, positive Hessians, independent minimization, energy, and variations passed."
+}

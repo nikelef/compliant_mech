@@ -1,0 +1,39 @@
+{
+  "objects": 2,
+  "assembly_objects": 1,
+  "units": "millimeter",
+  "material_names": [
+    "Aluminum carriers (proposed)",
+    "Flexible polymer (assumed E = 15 MPa)"
+  ],
+  "display_colors": [
+    "#8F99A8FF",
+    "#0866BFFF"
+  ],
+  "roundtrip_maximum_coordinate_errors_mm": [
+    0.0,
+    0.0
+  ],
+  "independent_importer": "trimesh.load_scene; two geometries and original envelope verified",
+  "envelope_mm": [
+    154.0,
+    57.0,
+    5.0
+  ],
+  "fused_watertight_components": 1,
+  "neck_sections": {
+    "sections_checked": 48,
+    "maximum_section_width_error_mm": 0.0005537406248432575
+  },
+  "region_volume_sum_error_mm3": 0.0016604214033577591,
+  "unloaded_pin_radial_gaps_mm": {
+    "lower": [
+      1.65,
+      13.250000000000005
+    ],
+    "upper": [
+      0.09144406087550139,
+      0.09139247305011422
+    ]
+  }
+}

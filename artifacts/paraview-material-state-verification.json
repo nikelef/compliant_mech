@@ -1,0 +1,28 @@
+{
+  "state_reload_passed": true,
+  "state": "slim-staged-materials.pvsm",
+  "source": "slim-staged-materials.stl",
+  "material_ids": [
+    0,
+    1
+  ],
+  "triangle_counts": [
+    3586,
+    8400
+  ],
+  "colors_rgb_8bit": [
+    [
+      143,
+      153,
+      168
+    ],
+    [
+      8,
+      102,
+      191
+    ]
+  ],
+  "verified_in": "Installed ParaView 6.1.0; fresh pvpython process",
+  "data_directory_relinking_passed": true,
+  "rendered_screenshot": "slim-paraview-materials.png"
+}

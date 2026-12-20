@@ -1,0 +1,24 @@
+{
+  "watertight": true,
+  "connected_components": 1,
+  "triangles": 20544,
+  "bounds_mm": [
+    [
+      -9.5,
+      -28.5,
+      0.0
+    ],
+    [
+      144.5,
+      28.5,
+      24.0
+    ]
+  ],
+  "envelope_mm": [
+    154.0,
+    57.0,
+    24.0
+  ],
+  "volume_mm3": 66289.56847373491,
+  "scope": "Unloaded body connectivity and envelope; no continuum stiffness or contact validation."
+}

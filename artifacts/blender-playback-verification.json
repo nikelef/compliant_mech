@@ -1,0 +1,23 @@
+{
+  "blender_version": "4.5.14 LTS",
+  "checked_baked_poses": 122,
+  "maximum_evaluated_coordinate_error_mm": 7.876906920500915e-06,
+  "inverted_cell_counts_present": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "decoded_video_size_px": [
+    1200,
+    650
+  ],
+  "decoded_video_frames": 84,
+  "decoded_video_fps": 8.0,
+  "decoded_duration_seconds": 10.5,
+  "watertight_connected_cad": "slim-mesh-verification.json",
+  "scope": "Geometry, material assignments and model animation checked. No continuum or transient physical validation."
+}

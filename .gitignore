@@ -1,0 +1,9 @@
+# Local Blender installation, scratch files and rollback archives
+/.tools/
+/.tmp/
+/.rollback/
+
+# Python caches and Blender autosaves
+__pycache__/
+*.py[cod]
+*.blend[0-9]*

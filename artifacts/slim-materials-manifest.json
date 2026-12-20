@@ -1,0 +1,107 @@
+{
+  "length_unit": "millimeter",
+  "pose": "unloaded",
+  "envelope_mm": [
+    154.0,
+    57.0,
+    5.0
+  ],
+  "materials": [
+    {
+      "id": 0,
+      "solid_name": "Aluminum_Carriers",
+      "name": "Aluminum carriers (proposed)",
+      "stl": "slim-staged-aluminum.stl",
+      "rgb": [
+        143,
+        153,
+        168
+      ],
+      "role": "Rigid carriers, frames, grip tabs, bridges and bypass end leads",
+      "manufacturing": "Aluminum grade and fabrication / hybrid bonding process to be specified",
+      "triangles": 3586,
+      "vertices": 1827,
+      "watertight": true,
+      "closed_components": 19,
+      "volume_mm3": 5562.811490258595,
+      "bounds_mm": [
+        [
+          -9.5,
+          -24.0,
+          0.0
+        ],
+        [
+          144.5,
+          24.0,
+          5.0
+        ]
+      ]
+    },
+    {
+      "id": 1,
+      "solid_name": "Flexible_Polymer",
+      "name": "Flexible polymer (assumed E = 15 MPa)",
+      "stl": "slim-staged-polymer.stl",
+      "rgb": [
+        8,
+        102,
+        191
+      ],
+      "role": "Snap arches, hinge necks, folded leaves, turning caps and curved bypasses",
+      "manufacturing": "Polymer grade and printer / overmolding process to be specified",
+      "triangles": 8400,
+      "vertices": 4248,
+      "watertight": true,
+      "closed_components": 36,
+      "volume_mm3": 3028.2045108325933,
+      "bounds_mm": [
+        [
+          0.651125,
+          -28.5,
+          0.0
+        ],
+        [
+          134.349,
+          28.5,
+          5.0
+        ]
+      ]
+    }
+  ],
+  "interface_ownership": "Metal region retained; polymer = original polymer minus metal. Regions have no overlapping volume and share permanent interfaces.",
+  "original_assembly_volume_mm3": 8591.017960566594,
+  "partition_volume_sum_error_mm3": 0.0019594754066929454,
+  "stl_limit": "Standard STL stores neither RGB colors nor printer material assignments. The combined material STL has named solids; colors are supplied by the ParaView state.",
+  "manufacturing_limit": "3MF contains named base materials and display colors. Map the material names to real feedstocks / processes; a silver polymer filament is not aluminum.",
+  "files": {
+    "metal_stl": "slim-staged-aluminum.stl",
+    "polymer_stl": "slim-staged-polymer.stl",
+    "named_solids_stl": "slim-staged-materials.stl",
+    "multi_material_3mf": "slim-staged-materials.3mf",
+    "paraview_state": "slim-staged-materials.pvsm"
+  },
+  "three_mf_verification": {
+    "objects": 2,
+    "assembly_objects": 1,
+    "units": "millimeter",
+    "material_names": [
+      "Aluminum carriers (proposed)",
+      "Flexible polymer (assumed E = 15 MPa)"
+    ],
+    "display_colors": [
+      "#8F99A8FF",
+      "#0866BFFF"
+    ],
+    "roundtrip_maximum_coordinate_errors_mm": [
+      0.0,
+      0.0
+    ],
+    "independent_importer": "trimesh.load_scene; two geometries and original envelope verified"
+  },
+  "sha256": {
+    "slim-staged-aluminum.stl": "3197232b78c3fc4bccede9779b49b7fc302f40cbad3be699b590fd63686cdd67",
+    "slim-staged-polymer.stl": "9d7871182c2401feaae770cdbe401550c708785d8cad0b78a929ddd8333e3760",
+    "slim-staged-materials.stl": "d8d03ee1b80cb7de20f0de4707b28ed942e4d99343cb01796c36b148b95f79ca",
+    "slim-staged-materials.3mf": "6b819f504f96bbf59571e6d47662a8d253b6cbe0fb1c8c527ce199717b1ffd31"
+  }
+}

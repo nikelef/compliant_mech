@@ -1,0 +1,22 @@
+{
+  "watertight": true,
+  "connected_components": 1,
+  "envelope_mm": [
+    154.0,
+    57.0,
+    5.0
+  ],
+  "bounds_mm": [
+    [
+      -9.5,
+      -28.5,
+      0.0
+    ],
+    [
+      144.5,
+      28.5,
+      5.0
+    ]
+  ],
+  "volume_mm3": 8591.017960566594
+}
